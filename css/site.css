@@ -1,0 +1,19 @@
+/* Styles shared by every page. Page-specific styles live at the top of each page. */
+html { scroll-behavior: smooth; }
+
+/* Navbar link underline animation */
+.nav-link-animated { position: relative; padding-bottom: 2px; }
+.nav-link-animated::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background-color: #a8c4e0;
+  transition: width 0.25s ease;
+}
+.nav-link-animated:hover::after,
+.nav-link-animated.active::after { width: 100%; }
+
+/* Mobile menu open state */
+#mobile-menu { display: none; }
+#mobile-menu.open { display: block; }

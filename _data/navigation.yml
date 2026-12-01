@@ -1,0 +1,10 @@
+# Main menu. "key" matches the `nav:` value in each page's front matter
+# so the current page is underlined.
+- { key: home,         title: Home,         url: index.html }
+- { key: research,     title: Research,     url: research.html }
+- { key: people,       title: Lab Members,  url: people.html }
+- { key: gallery,      title: Gallery,      url: gallery.html }
+- { key: publications, title: Publications, url: publications.html }
+- { key: positions,    title: Positions,    url: positions.html }
+- { key: contact,      title: Contact,      url: contact.html }
+- { key: protocols,    title: Protocols,    url: protocols.html }
