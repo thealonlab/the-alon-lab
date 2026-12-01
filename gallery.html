@@ -1,78 +1,10 @@
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Gallery — The Alon Lab at Yale School of Medicine" name="description"/>
-<meta content="Assaf Alon" name="author"/>
-<title>Gallery · The Alon Lab</title>
-<!-- Favicon -->
-<link href="images/cholesterol_logo.svg" rel="icon" type="image/svg+xml"/>
-<!-- Google Fonts: Inter -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            yale:         '#00356b',
-            'yale-light': '#286dc0',
-            'yale-pale':  '#e8f0f9',
-          },
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
-          },
-          keyframes: {
-            fadeIn: {
-              '0%':   { opacity: '0', transform: 'translateY(16px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            slideLeft: {
-              '0%':   { opacity: '0', transform: 'translateX(60px)' },
-              '100%': { opacity: '1', transform: 'translateX(0)' },
-            },
-            slideRight: {
-              '0%':   { opacity: '0', transform: 'translateX(-60px)' },
-              '100%': { opacity: '1', transform: 'translateX(0)' },
-            },
-          },
-          animation: {
-            'fade-in':    'fadeIn 0.9s ease both',
-            'slide-left': 'slideLeft 0.4s ease both',
-            'slide-right':'slideRight 0.4s ease both',
-          },
-        },
-      },
-    };
-  </script>
+---
+layout: default
+title: "Gallery"
+description: "Gallery — The Alon Lab at Yale School of Medicine"
+nav: gallery
+---
 <style>
-    html { scroll-behavior: smooth; }
-
-    /* Navbar underline animation */
-    .nav-link-animated {
-      position: relative;
-      padding-bottom: 2px;
-    }
-    .nav-link-animated::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: 0;
-      width: 0; height: 2px;
-      background-color: #a8c4e0;
-      transition: width 0.25s ease;
-    }
-    .nav-link-animated:hover::after,
-    .nav-link-animated.active::after { width: 100%; }
-
-    /* Mobile menu */
-    #mobile-menu { display: none; }
-    #mobile-menu.open { display: block; }
-
     /* Section title accent */
     .section-title::after {
       content: '';
@@ -83,7 +15,6 @@
       margin-top: 10px;
       border-radius: 2px;
     }
-
     /* ── Carousel ─────────────────────────────────── */
     .carousel-track {
       position: relative;
@@ -93,7 +24,6 @@
       aspect-ratio: 16 / 9;
       max-height: 560px;
     }
-
     .carousel-slide {
       position: absolute;
       inset: 0;
@@ -105,7 +35,6 @@
       opacity: 1;
       pointer-events: auto;
     }
-
     .carousel-slide img {
       width: 100%;
       height: 100%;
@@ -114,7 +43,6 @@
       border-radius: 16px;
       cursor: zoom-in;
     }
-
     /* Caption overlay */
     .slide-caption {
       position: absolute;
@@ -124,7 +52,6 @@
       border-radius: 0 0 16px 16px;
       pointer-events: none;
     }
-
     /* Arrow buttons */
     .carousel-btn {
       position: absolute;
@@ -147,7 +74,6 @@
     }
     .carousel-btn-prev { left:  14px; }
     .carousel-btn-next { right: 14px; }
-
     /* Dot indicators */
     .dot {
       width: 8px; height: 8px;
@@ -163,7 +89,6 @@
       background: white;
       transform: scale(1.25);
     }
-
     /* Thumbnail strip */
     .thumb-btn {
       flex-shrink: 0;
@@ -181,7 +106,6 @@
       object-fit: cover;
       display: block;
     }
-
     /* Lightbox */
     #lightbox {
       display: none;
@@ -215,58 +139,7 @@
     }
     #lightbox-close:hover { background: rgba(255,255,255,0.3); }
   </style>
-</head>
-<body class="bg-gray-50 font-sans text-gray-800 antialiased">
-<!-- ========== NAVBAR ========== -->
-<nav class="bg-yale fixed top-0 left-0 right-0 z-50 shadow-md">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex items-center justify-between h-16">
-<!-- Brand -->
-<a class="flex items-center gap-2 text-white font-semibold text-lg tracking-wide hover:opacity-80 transition-opacity" href="index.html">
-<img alt="Alon Lab logo" class="h-8 w-8" src="images/cholesterol_logo.svg"/>
-          The Alon Lab
-        </a>
-<!-- Desktop Nav -->
-<div class="hidden lg:flex items-center gap-6 text-sm font-medium text-white">
-<a class="nav-link-animated" href="index.html">Home</a>
-<a class="nav-link-animated" href="research.html">Research</a>
-<a class="nav-link-animated" href="people.html">Lab Members</a>
-<a class="nav-link-animated active" href="gallery.html">Gallery</a>
-<a class="nav-link-animated" href="publications.html">Publications</a>
-<a class="nav-link-animated" href="positions.html">Positions</a>
-<a class="nav-link-animated" href="contact.html">Contact</a>
-<a class="nav-link-animated" href="protocols.html">Protocols</a>
-<a aria-label="BlueSky" class="hover:opacity-75 transition-opacity" href="https://bsky.app/profile/thealonlab.bsky.social" rel="noopener" target="_blank">
-<img alt="BlueSky" class="h-5 w-5 rounded-sm" src="https://bsky.app/static/apple-touch-icon.png"/>
-</a>
-</div>
-<!-- Hamburger -->
-<button aria-label="Toggle menu" class="lg:hidden text-white focus:outline-none" id="hamburger">
-<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
-<path d="M4 6h16M4 12h16M4 18h16" id="hamburger-open" stroke-linecap="round" stroke-linejoin="round"></path>
-<path class="hidden" d="M6 18L18 6M6 6l12 12" id="hamburger-close" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</button>
-</div>
-</div>
-<!-- Mobile Menu -->
-<div class="lg:hidden bg-yale border-t border-blue-800" id="mobile-menu">
-<div class="flex flex-col px-4 pb-4 pt-2 gap-3 text-sm font-medium text-white">
-<a class="hover:text-blue-200 transition-colors" href="index.html">Home</a>
-<a class="hover:text-blue-200 transition-colors" href="research.html">Research</a>
-<a class="hover:text-blue-200 transition-colors" href="people.html">Lab Members</a>
-<a class="hover:text-blue-200 transition-colors" href="gallery.html">Gallery</a>
-<a class="hover:text-blue-200 transition-colors" href="publications.html">Publications</a>
-<a class="hover:text-blue-200 transition-colors" href="positions.html">Positions</a>
-<a class="hover:text-blue-200 transition-colors" href="contact.html">Contact</a>
-<a class="hover:text-blue-200 transition-colors" href="protocols.html">Protocols</a>
-<a class="flex items-center gap-2 hover:text-blue-200 transition-colors" href="https://bsky.app/profile/thealonlab.bsky.social" rel="noopener" target="_blank">
-<img alt="BlueSky" class="h-4 w-4 rounded-sm" src="https://bsky.app/static/apple-touch-icon.png"/>
-          BlueSky
-        </a>
-</div>
-</div>
-</nav>
+<!-- END HEAD -->
 <!-- ========== PAGE HEADER ========== -->
 <header class="pt-24 pb-8 bg-white border-b border-gray-200 animate-fade-in">
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -282,55 +155,14 @@
 <div class="relative">
 <!-- Main slide track -->
 <div class="carousel-track shadow-xl" id="carousel-track">
-<!-- Slide 1 -->
-<div class="carousel-slide active" data-index="0">
-<img alt="Summer get together" src="gallery/2026_lab_get_together.jpg"/>
+{%- for photo in site.data.gallery %}
+<div class="carousel-slide{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}">
+<img alt="{{ photo.alt | default: photo.caption | escape }}" src="{{ photo.image }}"/>
 <div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">Summer get together</p>
+<p class="text-white text-sm font-medium drop-shadow">{{ photo.caption | escape }}</p>
 </div>
 </div>
-
-<div class="carousel-slide" data-index="1">
-<img alt="Jony get together" src="gallery/2026_lab_get_together_2.png"/>
-<div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">Welcome Jony</p>
-</div>
-</div>
-
-<div class="carousel-slide" data-index="2">
-<img alt="2026_ASPET" src="gallery/2026_ASPET.jpg"/>
-<div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">2026 ASPET</p>
-</div>
-</div>
-
-<div class="carousel-slide" data-index="3">
-<img alt="2025_ASPET" src="gallery/2025_ASPET.jpg"/>
-<div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">2025 ASPET</p>
-</div>
-</div>
-
-<div class="carousel-slide" data-index="4">
-<img alt="In Lab Uniform" src="gallery/in_lab_uniform.jpg"/>
-<div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">In Lab Uniform</p>
-</div>
-</div>
-
-<div class="carousel-slide" data-index="5">
-<img alt="2024 Pharmacology Retreat" src="gallery/2024_retreat.jpg"/>
-<div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">2024 Pharmacology Retreat</p>
-</div>
-</div>
-
-<div class="carousel-slide" data-index="6">
-<img alt="2024 Summer Lunch" src="gallery/2024_summer_lunch.jpg"/>
-<div class="slide-caption">
-<p class="text-white text-sm font-medium drop-shadow">2024 Summer Lunch</p>
-</div>
-</div>
+{%- endfor %}
 
 <!-- Prev / Next buttons -->
 <button aria-label="Previous slide" class="carousel-btn carousel-btn-prev" id="btn-prev">
@@ -345,31 +177,23 @@
 </button>
 <!-- Dot indicators -->
 <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="dot-container">
-<button aria-label="Go to slide 1" class="dot active" data-dot="0"></button>
-<button aria-label="Go to slide 2" class="dot" data-dot="1"></button>
-<button aria-label="Go to slide 3" class="dot" data-dot="2"></button>
-<button aria-label="Go to slide 4" class="dot" data-dot="3"></button>
-<button aria-label="Go to slide 5" class="dot" data-dot="4"></button>
-<button aria-label="Go to slide 6" class="dot" data-dot="5"></button>
-<button aria-label="Go to slide 7" class="dot" data-dot="6"></button>
+{%- for photo in site.data.gallery %}
+<button aria-label="Go to slide {{ forloop.index }}" class="dot{% if forloop.first %} active{% endif %}" data-dot="{{ forloop.index0 }}"></button>
+{%- endfor %}
 </div>
 </div><!-- /carousel-track -->
 
 <!-- Slide counter badge -->
 <div class="absolute top-3 right-3 bg-black/40 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full z-10 pointer-events-none">
-<span id="slide-counter">1</span> / <span id="slide-total">7</span>
+<span id="slide-counter">1</span> / <span id="slide-total">{{ site.data.gallery.size }}</span>
 </div>
 </div><!-- /relative wrapper -->
 
 <!-- Thumbnail Strip -->
 <div class="flex items-center gap-3 overflow-x-auto py-3 mt-4 scrollbar-thin" id="thumbnail-strip">
-<button class="thumb-btn active" data-thumb="0"><img alt="Summer get together" src="gallery/2026_lab_get_together.jpg"/></button>
-<button class="thumb-btn" data-thumb="1"><img alt="Welcome Jony" src="gallery/2026_lab_get_together_2.png"/></button>
-<button class="thumb-btn" data-thumb="2"><img alt="2026 ASPET" src="gallery/2026_ASPET.jpg"/></button>
-<button class="thumb-btn" data-thumb="3"><img alt="2025 ASPET" src="gallery/2025_ASPET.jpg"/></button>
-<button class="thumb-btn" data-thumb="4"><img alt="In Lab Uniform" src="gallery/in_lab_uniform.jpg"/></button>
-<button class="thumb-btn" data-thumb="5"><img alt="2024 Pharmacology Retreat" src="gallery/2024_retreat.jpg"/></button>
-<button class="thumb-btn" data-thumb="6"><img alt="2024 Summer Lunch" src="gallery/2024_summer_lunch.jpg"/></button>
+{%- for photo in site.data.gallery %}
+<button class="thumb-btn{% if forloop.first %} active{% endif %}" data-thumb="{{ forloop.index0 }}"><img alt="{{ photo.caption | escape }}" src="{{ photo.image }}" loading="lazy"/></button>
+{%- endfor %}
 </div>
 
 <!-- ── Autoplay toggle ── -->
@@ -391,7 +215,6 @@
 </div>
 </main>
 
-<!-- ========== LIGHTBOX ========== -->
 <div aria-label="Image lightbox" aria-modal="true" id="lightbox" role="dialog">
 <button aria-label="Close lightbox" id="lightbox-close">
 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
@@ -416,34 +239,8 @@
 </p>
 </div>
 
-<!-- ========== FOOTER ========== -->
-<footer class="bg-yale text-white text-sm">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="text-center sm:text-left text-blue-100 leading-relaxed">
-<p class="font-semibold text-white">Alon Lab</p>
-<p>SHM-B323, 333 Cedar St.</p>
-<p>New Haven, CT 06510</p>
-</div>
-<div class="flex flex-col items-center sm:items-end gap-1 text-blue-200">
-<a class="hover:text-white transition-colors" href="https://medicine.yale.edu/pharm/" rel="noopener" target="_blank">Department of Pharmacology</a>
-<a class="hover:text-white transition-colors" href="https://medicine.yale.edu/" rel="noopener" target="_blank">Yale School of Medicine</a>
-<p class="text-blue-300 text-xs mt-1">© Assaf Alon 2026</p>
-</div>
-</div>
-</footer>
-
-<!-- ========== SCRIPTS ========== -->
+<!-- PAGE SCRIPTS -->
 <script>
-    // ── Mobile menu ──────────────────────────────────────────────
-    const hamburger  = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen   = document.getElementById('hamburger-open');
-    const iconClose  = document.getElementById('hamburger-close');
-    hamburger.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-      iconOpen.classList.toggle('hidden');
-      iconClose.classList.toggle('hidden');
-    });
 
     // ── Carousel ─────────────────────────────────────────────────
     const slides      = Array.from(document.querySelectorAll('.carousel-slide'));
@@ -619,5 +416,3 @@
       updateLightbox();
     });
   </script>
-</body>
-</html>

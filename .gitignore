@@ -2,3 +2,9 @@
 assets/
 js/
 media/movie_png_files.tar.gz
+_site/
+.jekyll-cache/
+.jekyll-metadata
+Gemfile.lock
+vendor/
+__pycache__/

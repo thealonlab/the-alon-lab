@@ -1,0 +1,21 @@
+# Gallery photos, newest first. The first entry is shown first.
+# To add a photo: put the file in gallery/ and add an entry at the top
+# (or run: python3 add_gallery_image.py gallery/photo.jpg "Caption").
+#   image:   path to the photo
+#   caption: text shown on the photo
+#   alt:     (optional) description for screen readers; defaults to the caption
+- image: gallery/2026_lab_get_together.jpg
+  caption: Summer get together
+- image: gallery/2026_lab_get_together_2.jpg
+  caption: Welcome Jony
+  alt: Jony get together
+- image: gallery/2026_ASPET.jpg
+  caption: 2026 ASPET
+- image: gallery/2025_ASPET.jpg
+  caption: 2025 ASPET
+- image: gallery/in_lab_uniform.jpg
+  caption: In Lab Uniform
+- image: gallery/2024_retreat.jpg
+  caption: 2024 Pharmacology Retreat
+- image: gallery/2024_summer_lunch.jpg
+  caption: 2024 Summer Lunch

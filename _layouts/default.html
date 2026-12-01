@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Shared page shell: <head>, navbar, footer and mobile-menu script.
+  A page may contain two optional markers:
+    <!-- END HEAD -->      everything above it is placed inside <head> (page-specific <style>, scripts)
+    <!-- PAGE SCRIPTS -->  everything below it is placed after the footer, at the end of <body>
+{%- endcomment -%}
+{%- assign head_split = content | split: '<!-- END HEAD -->' -%}
+{%- if head_split.size > 1 -%}
+  {%- assign page_head = head_split[0] -%}
+  {%- assign rest = head_split[1] -%}
+{%- else -%}
+  {%- assign page_head = '' -%}
+  {%- assign rest = content -%}
+{%- endif -%}
+{%- assign script_split = rest | split: '<!-- PAGE SCRIPTS -->' -%}
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <meta name="author" content="{{ site.author }}" />
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex" />
+  {%- endif %}
+
+  <link rel="icon" type="image/svg+xml" href="images/cholesterol_logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            yale:         '#00356b',
+            'yale-light': '#286dc0',
+            'yale-pale':  '#e8f0f9',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          keyframes: {
+            fadeIn: {
+              '0%':   { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideLeft: {
+              '0%':   { opacity: '0', transform: 'translateX(60px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            slideRight: {
+              '0%':   { opacity: '0', transform: 'translateX(-60px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+          },
+          animation: {
+            'fade-in':    'fadeIn 0.9s ease both',
+            'slide-left': 'slideLeft 0.4s ease both',
+            'slide-right':'slideRight 0.4s ease both',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/site.css" />
+{{ page_head }}
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+
+{% include nav.html %}
+{{ script_split[0] }}
+{% include footer.html %}
+
+  <script>
+    // Mobile menu
+    (function () {
+      var hamburger  = document.getElementById('hamburger');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen   = document.getElementById('hamburger-open');
+      var iconClose  = document.getElementById('hamburger-close');
+      hamburger.addEventListener('click', function () {
+        mobileMenu.classList.toggle('open');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    })();
+  </script>
+{{ script_split[1] }}
+</body>
+</html>

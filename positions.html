@@ -1,71 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Positions — The Alon Lab at Yale School of Medicine" />
-  <meta name="author" content="Assaf Alon" />
-  <title>Positions · The Alon Lab</title>
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="images/cholesterol_logo.svg" />
-
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            yale:         '#00356b',
-            'yale-light': '#286dc0',
-            'yale-pale':  '#e8f0f9',
-          },
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
-          },
-          keyframes: {
-            fadeIn: {
-              '0%':   { opacity: '0', transform: 'translateY(16px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-          },
-          animation: {
-            'fade-in': 'fadeIn 0.9s ease both',
-          },
-        },
-      },
-    };
-  </script>
-
+---
+layout: default
+title: "Positions"
+description: "Positions — The Alon Lab at Yale School of Medicine"
+nav: positions
+---
   <style>
-    html { scroll-behavior: smooth; }
-
-    /* Navbar underline animation */
-    .nav-link-animated {
-      position: relative;
-      padding-bottom: 2px;
-    }
-    .nav-link-animated::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: 0;
-      width: 0; height: 2px;
-      background-color: #a8c4e0;
-      transition: width 0.25s ease;
-    }
-    .nav-link-animated:hover::after,
-    .nav-link-animated.active::after { width: 100%; }
-
-    /* Mobile menu */
-    #mobile-menu { display: none; }
-    #mobile-menu.open { display: block; }
-
     /* Section title accent */
     .section-title::after {
       content: '';
@@ -76,7 +15,6 @@
       margin-top: 10px;
       border-radius: 2px;
     }
-
     /* Tab button */
     .tab-btn {
       position: relative;
@@ -99,11 +37,9 @@
       border-bottom-color: #286dc0;
       font-weight: 600;
     }
-
     /* Tab panel */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
     /* Position card hover */
     .pos-card {
       transition: box-shadow 0.25s ease, transform 0.25s ease;
@@ -112,7 +48,6 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(0,53,107,0.10);
     }
-
     /* Requirement list bullet */
     .req-list li {
       position: relative;
@@ -129,77 +64,7 @@
       background-color: #286dc0;
     }
   </style>
-</head>
-
-<body class="bg-gray-50 font-sans text-gray-800 antialiased">
-
-  <!-- ========== NAVBAR ========== -->
-  <nav class="bg-yale fixed top-0 left-0 right-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-
-        <!-- Brand -->
-        <a href="index.html"
-           class="flex items-center gap-2 text-white font-semibold text-lg tracking-wide
-                  hover:opacity-80 transition-opacity">
-          <img src="images/cholesterol_logo.svg" alt="Alon Lab logo" class="h-8 w-8" />
-          The Alon Lab
-        </a>
-
-        <!-- Desktop Nav -->
-        <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-white">
-          <a href="index.html"        class="nav-link-animated">Home</a>
-          <a href="research.html"     class="nav-link-animated">Research</a>
-          <a href="people.html"       class="nav-link-animated">Lab Members</a>
-          <a href="gallery.html"      class="nav-link-animated">Gallery</a>
-          <a href="publications.html" class="nav-link-animated">Publications</a>
-          <a href="positions.html"    class="nav-link-animated active">Positions</a>
-          <a href="contact.html"      class="nav-link-animated">Contact</a>
-          <a href="protocols.html"    class="nav-link-animated">Protocols</a>
-          <a href="https://bsky.app/profile/thealonlab.bsky.social"
-             target="_blank" rel="noopener" aria-label="BlueSky"
-             class="hover:opacity-75 transition-opacity">
-            <img src="https://bsky.app/static/apple-touch-icon.png"
-                 alt="BlueSky" class="h-5 w-5 rounded-sm" />
-          </a>
-        </div>
-
-        <!-- Hamburger -->
-        <button id="hamburger" aria-label="Toggle menu"
-                class="lg:hidden text-white focus:outline-none">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
-               viewBox="0 0 24 24">
-            <path id="hamburger-open"  stroke-linecap="round" stroke-linejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"/>
-            <path id="hamburger-close" stroke-linecap="round" stroke-linejoin="round"
-                  d="M6 18L18 6M6 6l12 12" class="hidden"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="lg:hidden bg-yale border-t border-blue-800">
-      <div class="flex flex-col px-4 pb-4 pt-2 gap-3 text-sm font-medium text-white">
-        <a href="index.html"        class="hover:text-blue-200 transition-colors">Home</a>
-        <a href="research.html"     class="hover:text-blue-200 transition-colors">Research</a>
-        <a href="people.html"       class="hover:text-blue-200 transition-colors">Lab Members</a>
-        <a href="gallery.html"      class="hover:text-blue-200 transition-colors">Gallery</a>
-        <a href="publications.html" class="hover:text-blue-200 transition-colors">Publications</a>
-        <a href="positions.html"    class="hover:text-blue-200 transition-colors">Positions</a>
-        <a href="contact.html"      class="hover:text-blue-200 transition-colors">Contact</a>
-        <a href="protocols.html"    class="hover:text-blue-200 transition-colors">Protocols</a>
-        <a href="https://bsky.app/profile/thealonlab.bsky.social"
-           target="_blank" rel="noopener"
-           class="flex items-center gap-2 hover:text-blue-200 transition-colors">
-          <img src="https://bsky.app/static/apple-touch-icon.png"
-               alt="BlueSky" class="h-4 w-4 rounded-sm" />
-          BlueSky
-        </a>
-      </div>
-    </div>
-  </nav>
-
+<!-- END HEAD -->
   <!-- ========== PAGE HEADER ========== -->
   <header class="pt-24 pb-8 bg-white border-b border-gray-200 animate-fade-in">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -447,37 +312,8 @@
 
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="bg-yale text-white text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8
-                flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left text-blue-100 leading-relaxed">
-        <p class="font-semibold text-white">Alon Lab</p>
-        <p>SHM-B323, 333 Cedar St.</p>
-        <p>New Haven, CT 06510</p>
-      </div>
-      <div class="flex flex-col items-center sm:items-end gap-1 text-blue-200">
-        <a href="https://medicine.yale.edu/pharm/" target="_blank" rel="noopener"
-           class="hover:text-white transition-colors">Department of Pharmacology</a>
-        <a href="https://medicine.yale.edu/" target="_blank" rel="noopener"
-           class="hover:text-white transition-colors">Yale School of Medicine</a>
-        <p class="text-blue-300 text-xs mt-1">© Assaf Alon 2024</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ========== SCRIPTS ========== -->
+<!-- PAGE SCRIPTS -->
   <script>
-    // ── Mobile menu ──────────────────────────────────────────────
-    const hamburger  = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen   = document.getElementById('hamburger-open');
-    const iconClose  = document.getElementById('hamburger-close');
-    hamburger.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-      iconOpen.classList.toggle('hidden');
-      iconClose.classList.toggle('hidden');
-    });
 
     // ── Tabs ─────────────────────────────────────────────────────
     const tabBtns   = document.querySelectorAll('.tab-btn');
@@ -503,6 +339,3 @@
       if (matchBtn) matchBtn.click();
     }
   </script>
-
-</body>
-</html>

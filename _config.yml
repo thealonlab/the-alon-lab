@@ -1,0 +1,22 @@
+# Jekyll configuration for thealonlab.org (built automatically by GitHub Pages)
+title: The Alon Lab
+description: The Alon Lab at Yale School of Medicine
+author: Assaf Alon
+url: "https://thealonlab.org"
+
+# Keep page URLs exactly as before (e.g. /research.html)
+permalink: none
+
+# Files that should not be published to the website
+exclude:
+  - add_gallery_image.py
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - "**/*.ai"
+  - "**/*.eps"
+  - "**/*.pse"
+  - gallery/old
+  - gallery/originals
+  - people/originals
